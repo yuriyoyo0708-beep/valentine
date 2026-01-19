@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JSFiddle pjtyL0ua</title>
+
+  <style>
+    body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #ffeef5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "Comic Sans MS", "Poppins", sans-serif;
+}
+
+.container {
+  background: white;
+  padding: 30px 40px;
+  border-radius: 25px;
+  text-align: center;
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+  max-width: 350px;
+  width: 90%;
+}
+
+.gif {
+  width: 200px;
+  border-radius: 20px;
+  margin-bottom: 15px;
+}
+
+h1 {
+  color: #ff4f9a;
+  margin-bottom: 10px;
+}
+
+.subtext {
+  color: #ff6fae;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+.buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  position: relative;
+}
+
+button {
+  padding: 12px 22px;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#yes {
+  background-color: #ff4f9a;
+  color: white;
+}
+
+#yes:hover {
+  transform: scale(1.1);
+}
+
+#no {
+  background-color: #ffb3cc;
+  color: white;
+}
+
+  </style>
+
+  
+</head>
+<body>
+  <div class="container">
+  <img src="https://media.giphy.com/media/Z21HJj2kz9uBG/giphy.gif" class="gif" />
+  <h1>Will you be my Valentine? 💌</h1>
+  <p class="subtext">I promise you'll have lots of fun pretty pleasee 🥹💖</p>
+  <div class="buttons">
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😢</button>
+  </div>
+</div>
+
+
+  <script>
+    const noBtn = document.getElementById("no");
+const yesBtn = document.getElementById("yes");
+const container = document.querySelector(".container");
+
+noBtn.addEventListener("mouseover", () => {
+  const containerRect = container.getBoundingClientRect();
+  const btnRect = noBtn.getBoundingClientRect();
+
+  const maxX = containerRect.width - btnRect.width;
+  const maxY = containerRect.height - btnRect.height;
+
+  const x = Math.random() * maxX;
+  const y = Math.random() * maxY;
+
+  noBtn.style.position = "absolute";
+  noBtn.style.left = x + "px";
+  noBtn.style.top = y + "px";
+});
+
+yesBtn.addEventListener("click", () => {
+  document.body.innerHTML = `
+    <div class="container">
+      <img src="https://media.giphy.com/media/26FLdmIp6wJr91JAI/giphy.gif" class="gif" />
+      <h1>THANK YOU SO MUCHH 💖</h1>
+      <p class="subtext">tui thương bạn lắm hihii 💕</p>
+      <div style="font-size: 32px;">❤️</div>
+    </div>
+    <canvas id="confetti"></canvas>
+  `;
+
+  const canvas = document.getElementById("confetti");
+  const ctx = canvas.getContext("2d");
+
+  canvas.style.position = "fixed";
+  canvas.style.top = "0";
+  canvas.style.left = "0";
+  canvas.style.pointerEvents = "none";
+  canvas.style.zIndex = "9999";
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const pieces = [];
+  for (let i = 0; i < 150; i++) {
+    pieces.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * -canvas.height,
+      size: Math.random() * 8 + 4,
+      speed: Math.random() * 3 + 2,
+      color: `hsl(${Math.random() * 360}, 100%, 70%)`
+    });
+  }
+
+  function drawConfetti() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      ctx.fillStyle = p.color;
+      ctx.fillRect(p.x, p.y, p.size, p.size);
+      p.y += p.speed;
+      if (p.y > canvas.height) p.y = -p.size;
+    });
+    requestAnimationFrame(drawConfetti);
+  }
+
+  drawConfetti();
+});
+
+  </script>
+</body>
+</html>
